@@ -1,0 +1,18 @@
+<h2>Edit Fund</h2>
+<form [formGroup]="form" (ngSubmit)="updateFund()">
+    <input type="text" formControlName="schemeCode" readonly />
+    <input formControlName="schemeName" placeholder="Scheme Name" />
+    <input formControlName="fundType" placeholder="Fund Type" />
+    <input type="number" formControlName="nav" placeholder="NAV" />
+    <input type="number" formControlName="expenseRatio" placeholder="Expense Ratio" />
+    <label>
+        <input type="checkbox" formArrayName="isActive" /> Active
+    </label>
+    <button type="submit" style="color: green;">Update</button>
+
+</form>
+
+<button type="button" routerLink="/funds" style="color: orchid; font-weight: bold;">  
+        Back to Funds List </button>
+
+

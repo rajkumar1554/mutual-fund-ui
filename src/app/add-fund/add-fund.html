@@ -1,0 +1,17 @@
+<p>add-fund works!</p>
+
+<h2>Add Mutual Fund</h2>
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+    <input placeholder="Scheme Code" formControlName="schemeCode" />
+    <input placeholder="Scheme Name" formControlName="schemeName" />
+    <input placeholder="Fund Type" formControlName="fundType" />
+    <input type="number" placeholder="NAV" formControlName="nav" />
+    <input type="number" placeholder="Expense Ratio" formControlName="expenseRatio" />
+
+    <button type="submit" style="color: green; font-weight: bold;">Save</button>
+    <br />
+    <button type="button" routerLink="/funds" style="color: orchid; font-weight: bold;">  
+        Back to Funds List </button>
+
+</form>

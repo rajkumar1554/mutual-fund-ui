@@ -1,0 +1,55 @@
+<h2>PALNATI - Mutual Funds</h2>
+
+<!-- LOADING STATE -->
+<ng-container *ngIf="funds$ | async as funds; else loading">
+
+  <!-- EMPTY STATE -->
+  <div *ngIf="funds.length === 0">
+    No funds available.
+  </div>
+
+  <div class="toolbar">
+  <button type="button" class="btn btn-primary" routerLink="/addfund" style="color: green;">
+    + Add New Fund
+  </button>
+</div>
+
+<select (change)="changeSize($event)">
+  <option value="5">5</option>
+  <option value="10">10</option>
+  <option value="20">20</option>
+</select>
+
+
+  
+  <!-- TABLE -->
+  <table *ngIf="funds.length > 0" border="1">
+    <thead>
+      <tr>
+        <th>Scheme Code</th>
+        <th>Scheme Name</th>
+        <th>Fund Type</th>
+        <th>NAV</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let fund of funds">
+        <td>{{ fund.schemeCode }}</td>
+        <td>{{ fund.schemeName }}</td>
+        <td>{{ fund.fundType }}</td>
+        <td>{{ fund.nav }}</td>
+        <td>
+          <button (click)="editFund(fund.schemeCode)" style="color: orange;">Edit</button>
+           <!-- <button [routerLink]="['/funds/edit', fund.schemeCode]">Edit</button> -->
+          <button (click)="deleteFund(fund.schemeCode)" style="color: red;">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</ng-container>
+
+<!-- LOADING TEMPLATE -->
+<ng-template #loading>
+  <p>Loading funds...</p>
+</ng-template>

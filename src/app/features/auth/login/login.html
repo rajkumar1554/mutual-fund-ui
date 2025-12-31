@@ -1,0 +1,15 @@
+<p>login works!</p>
+<form [formGroup]="form" (ngSubmit)="login()">
+  <div>
+    <label>User Name</label>
+    <input formControlName="userName" />
+  </div>
+
+  <div>
+    <label>Password</label>
+    <input type="password" formControlName="password" />
+  </div>
+
+  <button type="submit">Login</button>
+</form>
+

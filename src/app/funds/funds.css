@@ -1,0 +1,9 @@
+.loader {
+  font-weight: bold;
+  padding: 10px;
+}
+
+.error {
+  color: red;
+  padding: 10px;
+}
